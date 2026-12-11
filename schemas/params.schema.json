@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CACHE-EHVI Nextflow parameter file",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "acquisition_strategy": {
+      "enum": [
+        "b1",
+        "b4_exact"
+      ],
+      "default": "b1"
+    },
+    "python": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state_file": {
+      "$ref": "#/$defs/path"
+    },
+    "observed_exact": {
+      "$ref": "#/$defs/path"
+    },
+    "component_bundle": {
+      "$ref": "#/$defs/path"
+    },
+    "bundle_manifest_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "acq_registry": {
+      "$ref": "#/$defs/path"
+    },
+    "acq_x2601": {
+      "$ref": "#/$defs/path"
+    },
+    "acq_mapping": {
+      "$ref": "#/$defs/path"
+    },
+    "acq_feature_table": {
+      "$ref": "#/$defs/path"
+    },
+    "budget_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 86400
+    },
+    "reuse_scores": {
+      "$ref": "#/$defs/path"
+    },
+    "present_sparse": {
+      "$ref": "#/$defs/path"
+    },
+    "absence_sparse": {
+      "$ref": "#/$defs/path"
+    },
+    "component_work_json": {
+      "$ref": "#/$defs/path"
+    },
+    "fixture_dir": {
+      "$ref": "#/$defs/path"
+    },
+    "outdir": {
+      "$ref": "#/$defs/path"
+    },
+    "slurm_queue": {
+      "type": "string"
+    },
+    "docker_image": {
+      "type": "string",
+      "pattern": "@sha256:[0-9a-f]{64}$"
+    },
+    "frozen_gp_dir": {
+      "$ref": "#/$defs/path"
+    },
+    "frozen_gp_state_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "frozen_gp_metadata_sha256": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "required": [
+    "outdir"
+  ],
+  "dependentRequired": {
+    "present_sparse": [
+      "absence_sparse"
+    ],
+    "absence_sparse": [
+      "present_sparse"
+    ],
+    "frozen_gp_dir": [
+      "frozen_gp_state_sha256",
+      "frozen_gp_metadata_sha256"
+    ],
+    "frozen_gp_state_sha256": [
+      "frozen_gp_dir",
+      "frozen_gp_metadata_sha256"
+    ],
+    "frozen_gp_metadata_sha256": [
+      "frozen_gp_dir",
+      "frozen_gp_state_sha256"
+    ]
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "fixture_dir"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "component_bundle"
+              ]
+            },
+            {
+              "required": [
+                "acq_registry"
+              ]
+            },
+            {
+              "required": [
+                "acq_x2601"
+              ]
+            },
+            {
+              "required": [
+                "acq_mapping"
+              ]
+            },
+            {
+              "required": [
+                "acq_feature_table"
+              ]
+            },
+            {
+              "required": [
+                "reuse_scores"
+              ]
+            },
+            {
+              "required": [
+                "present_sparse"
+              ]
+            },
+            {
+              "required": [
+                "absence_sparse"
+              ]
+            },
+            {
+              "required": [
+                "frozen_gp_dir"
+              ]
+            },
+            {
+              "required": [
+                "frozen_gp_state_sha256"
+              ]
+            },
+            {
+              "required": [
+                "frozen_gp_metadata_sha256"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "state_file",
+          "observed_exact",
+          "component_bundle",
+          "bundle_manifest_sha256",
+          "acq_registry",
+          "acq_x2601",
+          "acq_mapping",
+          "acq_feature_table"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "acquisition_strategy"
+        ],
+        "properties": {
+          "acquisition_strategy": {
+            "const": "b4_exact"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "reuse_scores"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "frozen_gp_dir"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "reuse_scores"
+          ]
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

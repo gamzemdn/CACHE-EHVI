@@ -1,0 +1,233 @@
+{
+  "manifest_schema_version": 1,
+  "package": "CACHE-EHVI",
+  "version": "0.2.0",
+  "release_tag": "v0.2.0",
+  "license": "MIT",
+  "repository_code": "https://github.com/gamzemdn/CACHE-EHVI",
+  "status": "ready_for_publication_approval",
+  "file_count": 55,
+  "size_bytes": 307770,
+  "files": {
+    ".github/workflows/ci.yml": {
+      "sha256": "73cab440d3f3bd1d944929236536aea990521099a2c9a5c50f06eae711a22279",
+      "size_bytes": 1288
+    },
+    ".gitignore": {
+      "sha256": "48b1cd46bb4d48e0a2a8b1721241582942c914cfe159da9903b6be9276058eb2",
+      "size_bytes": 676
+    },
+    "CHANGELOG.md": {
+      "sha256": "c47b7ee825caf22b08b995c05198a1872d2b33cd9e64bc8308460de00d1e5090",
+      "size_bytes": 1161
+    },
+    "CITATION.cff": {
+      "sha256": "e7526e36581c980beacf3c9dca9c7a948c02980acd06ef323e6d66b690345aa8",
+      "size_bytes": 601
+    },
+    "LICENSE": {
+      "sha256": "09dc2e2c4ba34257924fb0bccf85610a3a429cab1a972d4fa0119a754f004354",
+      "size_bytes": 1068
+    },
+    "PUBLIC_RELEASE_FILE_INVENTORY.md": {
+      "sha256": "f0fc210d5a193fa27c04ee04a1268bc6ab826120e6d335508f1441a950f98839",
+      "size_bytes": 1513
+    },
+    "README.md": {
+      "sha256": "9f057357f8d6d95f1836178379806ed06b1ba5ded8eb69435c45d1d1c4d55cc2",
+      "size_bytes": 4069
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "sha256": "4e4ab159c1dfc034b67c665545957666394f1db3c17a9f4d5bb1798fe6e1fe0d",
+      "size_bytes": 1669
+    },
+    "bin/commit_iteration.py": {
+      "sha256": "dbcb1c8ac2fd0af28e54439996f53e5fd264fcb2918f1defddb7c319f2c63b53",
+      "size_bytes": 7443
+    },
+    "bin/compose_and_regress.py": {
+      "sha256": "06f7f2af3e5fad61a579340965c7180c84c7dccaa6bc22f82429ede2a6032a87",
+      "size_bytes": 9594
+    },
+    "bin/install_nextflow.sh": {
+      "sha256": "8b9b351471334de22f77860151149aa4f537cf2782e53389ade48d9d038bd4b3",
+      "size_bytes": 752
+    },
+    "bin/make_smoke_inputs.py": {
+      "sha256": "3b5c56cc252683b024e5d646ba772bc7c9687cf1bb57361df935ab70c1d43747",
+      "size_bytes": 4402
+    },
+    "bin/propose_component.py": {
+      "sha256": "7e2f087ed29ce07d884322d7cb554ad6b6c8263f5778efbcae10775f15a41880",
+      "size_bytes": 13677
+    },
+    "bin/public_manifest.py": {
+      "sha256": "5197ed41951acecbdf3209ac255e25de247bc0eb63acdfe7c74793e4d16d4071",
+      "size_bytes": 1815
+    },
+    "bin/run_cache_ehvi_pipeline.py": {
+      "sha256": "a34fe9360af8aad9fab9fce9f61fbfa25768265285a77172384b581c79414e30",
+      "size_bytes": 13535
+    },
+    "conf/docker.config": {
+      "sha256": "7fdc1369f53183df5b1a76f5b79bbadcf307f281990f4edf92dcac97d5c869cd",
+      "size_bytes": 131
+    },
+    "conf/local.config": {
+      "sha256": "f699187bb06f082352980022b6b2068cde9a8132174149a2999eedba313e3c42",
+      "size_bytes": 50
+    },
+    "conf/slurm.config": {
+      "sha256": "33a3644fa2b794aa02be087b7b8b39301ed4b3ecb9b483ad87abe870fe6ef4f8",
+      "size_bytes": 144
+    },
+    "conf/smoke.config": {
+      "sha256": "fc30037e60d98e77279a10b70087654ce48cef16c32e2ecac20e8e731131737c",
+      "size_bytes": 166
+    },
+    "containers/Dockerfile.template": {
+      "sha256": "afcc57e9f1b8a0dc1878f8cc5aaefa90f18e43460da3a8e7ba3405b12776fe3a",
+      "size_bytes": 294
+    },
+    "docs/CHECKPOINTS.md": {
+      "sha256": "521e70d0b3f39ddf234a2a8ab30f80973f9e25b65482c66c155f0ec60e151f0e",
+      "size_bytes": 5343
+    },
+    "docs/INPUTS.md": {
+      "sha256": "55d70dcfe938320eab0c8546a443b040c522c949778a811d1389131c0d3a3746",
+      "size_bytes": 4627
+    },
+    "docs/INSTALL.md": {
+      "sha256": "6ea72d2fd47fa5ad070af73607c5dd7b5a68f296f565a4e5e15f4521a6187fde",
+      "size_bytes": 5150
+    },
+    "docs/PORTABILITY.md": {
+      "sha256": "6b26324268b287f170176a90fda5fb75bb7f69a3eae42409b079839eef143575",
+      "size_bytes": 7678
+    },
+    "docs/REDISTRIBUTION.md": {
+      "sha256": "0f110e3f28449fcfd38245560f70465d8df60e6dd50a54715a32ec2256e6c029",
+      "size_bytes": 5844
+    },
+    "envs/linux-x86_64-py311.lock": {
+      "sha256": "32b2f5a3cc9ae45745a79f62a09312c127b96dde71baff35ce3dd9b230957520",
+      "size_bytes": 2894
+    },
+    "examples/acquire-authorized.json": {
+      "sha256": "184288315e455c783f1128b7f04ae83022e1a8172c33b50ac8d2ff70dbbf5b0e",
+      "size_bytes": 549
+    },
+    "examples/smoke-b1.json": {
+      "sha256": "ff2a07ad2191ef7e724977f779b269fc37d26560acccb429c04661206ae5415e",
+      "size_bytes": 100
+    },
+    "examples/smoke-b4.json": {
+      "sha256": "8ea851034ef8b4d2ac28e58ebbcdc80a3225d5a25d8ef7ba86f40a87f0c0d52a",
+      "size_bytes": 106
+    },
+    "experimental/cache_ehvi_exp/__init__.py": {
+      "sha256": "f6e83bd20c6e87c43faba2944ecb521a9503752cb9460d51119473b53903b88c",
+      "size_bytes": 473
+    },
+    "experimental/cache_ehvi_exp/b1_reference.py": {
+      "sha256": "80ce56f41f86970b3380dc1b00161903ab727f68078cd18fbe9779ab9438fd83",
+      "size_bytes": 8516
+    },
+    "experimental/cache_ehvi_exp/b2_pairwise.py": {
+      "sha256": "5b0ab4fe717a69dbe3b95a3b3c885b417ffbf5b608bde3eb3d16836628508e30",
+      "size_bytes": 24334
+    },
+    "experimental/cache_ehvi_exp/b3_adaptive.py": {
+      "sha256": "c303b097ce09b24d9c577518f29c8e3038c37377f282daf6ca0bc1bb52433735",
+      "size_bytes": 12538
+    },
+    "experimental/cache_ehvi_exp/b4_pruning.py": {
+      "sha256": "f25e45614bd7b7f79d20a05f8e1576bff4185905e7d763cf9c83165a5d67b9e3",
+      "size_bytes": 41128
+    },
+    "lib/cache_ehvi/__init__.py": {
+      "sha256": "91aa2a5c273d6df44d74e48678b6f2d2a932943af1de68776fd53ac78f221f31",
+      "size_bytes": 51
+    },
+    "lib/cache_ehvi/b4_adapter.py": {
+      "sha256": "22e59e75b2f811d8d96fd7cb0f401716abb4e0284fbcf6bdb3b9bc1981591fc2",
+      "size_bytes": 5995
+    },
+    "lib/cache_ehvi/checkpoint.py": {
+      "sha256": "cb1dc7f7206874e8d704d832aeb6ac9521c7a65ea99679b162cca11eff12a2f8",
+      "size_bytes": 11236
+    },
+    "lib/cache_ehvi/composition.py": {
+      "sha256": "77c7b6cf64d599c028b764752153f1d918b9013b88a782eb25d31a088f44a10c",
+      "size_bytes": 19496
+    },
+    "lib/cache_ehvi/optimizer.py": {
+      "sha256": "f552b672816033a69cc5a4e3f76723d39824696389eea695a2c37241e4633f70",
+      "size_bytes": 27986
+    },
+    "lib/cache_ehvi/release_contract.py": {
+      "sha256": "da5a228d5586a081879284f97f5391e9cb88881e5538647bd0f9f88fddabdc56",
+      "size_bytes": 5324
+    },
+    "lib/cache_ehvi/synthetic.py": {
+      "sha256": "bbcddbecbe7ca56a421768707fa6fc53d74e80cc032b628eef577793744f4e63",
+      "size_bytes": 2689
+    },
+    "main.nf": {
+      "sha256": "365b4f7ceb367f9fe3c946c749615317a7f05c5a9027a4c7c37e027ce4cdd6f2",
+      "size_bytes": 9755
+    },
+    "modules/local/commit_iteration.nf": {
+      "sha256": "d55a8445dd4bacd3643937385a8d3e038f536364af162d83eb40460a803ef578",
+      "size_bytes": 1013
+    },
+    "modules/local/compose_and_regress.nf": {
+      "sha256": "51ec798913cd962487f20f36f487d23441063791b1a58747d50de53336e3c41f",
+      "size_bytes": 2354
+    },
+    "modules/local/propose_component.nf": {
+      "sha256": "1dd7e6927d0640b82c5f49a08adeb8620efa90cac34bc38a4c0855d3b145d158",
+      "size_bytes": 2042
+    },
+    "nextflow.config": {
+      "sha256": "17d7a8bc10d413deee4a64cc08c208cd5ae21436cd27aca52f09fcf9daf8496c",
+      "size_bytes": 1208
+    },
+    "schemas/checkpoint.schema.json": {
+      "sha256": "ab6b0d0b8e2ae5d49d8a56a95f9e7c2cb5b53af6e15d717b27a55bc651a6411c",
+      "size_bytes": 1421
+    },
+    "schemas/params.schema.json": {
+      "sha256": "45fa853cd489a2a72978ead951c7a6c56c849ebe36e645dc89b30569dd26b69a",
+      "size_bytes": 4469
+    },
+    "subworkflows/local/acquire_one.nf": {
+      "sha256": "d867ba8337d09a8652e5ceb9aacefaad190719a1e0cf2f67b8693f3124e72d9e",
+      "size_bytes": 3040
+    },
+    "tests/fixtures/observed.tsv": {
+      "sha256": "7137481a5ad6c09bf25943dd259f4fd443c9821875bceada3d31491e95da022e",
+      "size_bytes": 4192
+    },
+    "tests/fixtures/registry.tsv": {
+      "sha256": "1b675cef045761a6177a075752c194b3134d998a4a37522c964c972d0520fade",
+      "size_bytes": 1160
+    },
+    "tests/fixtures/synthetic-bundle.sha256": {
+      "sha256": "8704f1ed01ed55e4449b1a6836ce26f32f4f6572c64b88e2609c4cd941945ce7",
+      "size_bytes": 65
+    },
+    "tests/integration_smoke.py": {
+      "sha256": "1fef1eb05ea5bca3a88b573ce29f9fdb4ea27166daed92a8556632977902d9e4",
+      "size_bytes": 7305
+    },
+    "tests/test_optimizer_and_checkpoint.py": {
+      "sha256": "b0e87fd3ab6cf85fea410cc4ff57d35adff3f6f6ffcbd41afc59ecc69f2fc9a5",
+      "size_bytes": 5175
+    },
+    "tests/test_release.py": {
+      "sha256": "3b2bc7ec26c0dbee8b45a59dbcc3cdb9102cd0eec98956b6e8a5e8b787fe8efc",
+      "size_bytes": 8466
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Unvalidated. Supply a digest-pinned official Linux x86-64 CPython 3.11.16 base.
+ARG PYTHON_IMAGE
+FROM ${PYTHON_IMAGE}
+COPY envs/linux-x86_64-py311.lock /tmp/cache-ehvi.lock
+RUN python -m pip install --no-cache-dir --require-hashes -r /tmp/cache-ehvi.lock && python -m pip check
+WORKDIR /work

@@ -1,0 +1,48 @@
+# Local environments and downloaded tools
+/.venv*/
+/venv/
+/env/
+/envs/.venv*/
+/.local-bin/
+/wheels/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+
+# Nextflow runtime state and generated outputs
+/.nextflow/
+/.nextflow.log*
+/.nxf/
+/work/
+/results/
+/runs/
+/.cache/
+/.pytest_cache/
+/.ruff_cache/
+/.mypy_cache/
+/dist/
+/build/
+
+# Private review material and local publication artifacts
+/PRIVATE_REVIEW/
+/private_review/
+/release-records/
+/accepted-baseline/
+/FINAL_PUBLICATION_*
+/FINAL_RELEASE_CHANGE_INVENTORY.md
+/GITHUB_PUBLICATION_COMMANDS.md
+/GITHUB_RELEASE_NOTES.md
+/ZENODO_DEPOSIT_PLAN.md
+/*_REVIEW.zip
+
+# Temporary files
+/tmp/
+/temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.DS_Store

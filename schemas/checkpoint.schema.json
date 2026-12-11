@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CACHE-EHVI iteration state",
+  "type": "object",
+  "required": ["status", "next_iteration", "last_committed_iteration", "exact_file",
+    "exact_rows", "cache_breakdown", "cumulative_exact_work_seconds"],
+  "properties": {
+    "status": {"enum": ["RUNNING", "STOPPED"]},
+    "next_iteration": {"type": "integer", "minimum": 1},
+    "last_committed_iteration": {"type": "integer", "minimum": 0},
+    "exact_file": {"type": "string", "minLength": 1},
+    "exact_rows": {"type": "integer", "minimum": 1},
+    "cache_breakdown": {
+      "type": "object",
+      "required": ["TV", "SVB", "EV"],
+      "additionalProperties": false,
+      "properties": {
+        "TV": {"type": "integer", "minimum": 1},
+        "SVB": {"type": "integer", "minimum": 1},
+        "EV": {"type": "integer", "minimum": 1}
+      }
+    },
+    "cumulative_exact_work_seconds": {"type": "number", "minimum": 0},
+    "low_gain_streak": {"type": "integer", "minimum": 0},
+    "acquisition_checkpoint": {
+      "type": "object",
+      "required": ["schema_version", "strategy", "observed_sha256", "input_contract"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "strategy": {"enum": ["b1", "b4_exact"]},
+        "observed_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "input_contract": {"type": ["object", "null"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "fixture_dir": "runs/fixture-b1",
+  "outdir": "runs/smoke-b1",
+  "acquisition_strategy": "b1"
+}

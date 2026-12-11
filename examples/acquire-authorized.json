@@ -1,0 +1,12 @@
+{
+  "acquisition_strategy": "b4_exact",
+  "state_file": "/path/to/new-b4-run/state.json",
+  "observed_exact": "/path/to/authorized/observed.tsv.gz",
+  "component_bundle": "/path/to/authorized/bundle",
+  "bundle_manifest_sha256": "REPLACE_WITH_DIGEST_FROM_TRUSTED_PROVENANCE",
+  "acq_registry": "/path/to/authorized/registry.tsv",
+  "acq_x2601": "/path/to/authorized/X2601.npy",
+  "acq_mapping": "/path/to/authorized/mapping.tsv.gz",
+  "acq_feature_table": "/path/to/authorized/feature_table.tsv.gz",
+  "outdir": "runs/authorized-b4-iteration-001"
+}

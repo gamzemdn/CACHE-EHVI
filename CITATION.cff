@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use CACHE-EHVI, please cite this software and the associated research study."
+title: "CACHE-EHVI: Truth-state-aware SV benchmarking and cache-aware multi-objective optimization"
+type: software
+version: "0.2.0"
+license: MIT
+repository-code: https://github.com/gamzemdn/CACHE-EHVI
+authors:
+  - family-names: Maden
+    given-names: Gamze
+  - family-names: Baysan
+    given-names: Mehmet
+  - family-names: Aydın
+    given-names: Nizamettin
+keywords:
+  - structural variants
+  - benchmarking
+  - Gaussian process
+  - cache-aware search
+  - multi-objective optimization
