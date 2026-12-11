@@ -69,6 +69,10 @@ OBS_COMPONENT_COL: dict[str, str] = {
     "SVB": "svbenchmark",
     "EV": "evalsvcallers",
 }
+OBSERVED_TRIPLET_COLUMNS = (
+    "triplet", *OBS_COMPONENT_COL.values(), "tv_index", "svb_index", "ev_index",
+    *(name for fields in FW_PARAM_FIELDS.values() for name in fields),
+)
 FRAMEWORK_ORDER: dict[str, int] = {"TV": 0, "SVB": 1, "EV": 2}
 EXPECTED_X2601_SHA256 = "bc840cc05260cdbf6523b52225366727df667a2b6a2d189b1b5abfd19eaa4a68"
 
@@ -576,7 +580,7 @@ def score_all_candidates(
     acq_dir.mkdir(parents=True, exist_ok=True)
 
     X_obs = feature_encoder.build_training_X(observed)
-    Y_obs = observed[["D_macro", "Q_macro"]].to_numpy(dtype=np.float64)
+    Y_obs = observed[["D_macro", "W_macro"]].to_numpy(dtype=np.float64)
     if not np.isfinite(X_obs).all() or not np.isfinite(Y_obs).all():
         raise RuntimeError("TRAINING_NONFINITE")
     if len(np.unique(X_obs, axis=0)) != len(X_obs):

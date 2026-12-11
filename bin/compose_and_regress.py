@@ -18,7 +18,7 @@ ROOT = SCRIPT_DIR if (SCRIPT_DIR / "lib/cache_ehvi").is_dir() else Path(__file__
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from lib.cache_ehvi.checkpoint import atomic_json, atomic_tsv, read_tsv_auto, sha256_file
+from lib.cache_ehvi.checkpoint import atomic_json, atomic_tsv, sha256_file
 from lib.cache_ehvi.composition import (
     CONDITIONS,
     FIXED_REF,
@@ -27,8 +27,9 @@ from lib.cache_ehvi.composition import (
     ComponentBitsetEngine,
     hypervolume_2d_min,
     pareto_mask_2d,
+    read_observed_tsv,
 )
-from lib.cache_ehvi.optimizer import FW_PARAM_FIELDS, OBS_COMPONENT_COL, component_index
+from lib.cache_ehvi.optimizer import FW_PARAM_FIELDS, OBS_COMPONENT_COL, OBSERVED_TRIPLET_COLUMNS, component_index
 
 
 def export_sparse_from_engine(
@@ -75,11 +76,11 @@ def main() -> int:
 
     if args.outdir.exists():
         raise FileExistsError(f"Output directory must be new: {args.outdir}")
-    args.outdir.mkdir(parents=True)
 
     state = json.loads(args.state.read_text())
     proposal = json.loads(args.proposal.read_text())
-    observed = read_tsv_auto(args.observed, float_precision="round_trip")
+    observed = read_observed_tsv(args.observed, OBSERVED_TRIPLET_COLUMNS)
+    args.outdir.mkdir(parents=True)
 
     if proposal.get("terminal"):
         atomic_json(
@@ -168,9 +169,9 @@ def main() -> int:
     after_name = f"exact_observed_objective_set_{len(after)}.tsv.gz"
     atomic_tsv(after, args.outdir / after_name, compression="gzip", float_format="%.15f")
 
-    hv_before = hypervolume_2d_min(observed[["D_macro", "Q_macro"]].to_numpy(float), ref=FIXED_REF)
-    hv_after = hypervolume_2d_min(after[["D_macro", "Q_macro"]].to_numpy(float), ref=FIXED_REF)
-    pareto_after = int(pareto_mask_2d(after[["D_macro", "Q_macro"]].to_numpy(float)).sum())
+    hv_before = hypervolume_2d_min(observed[["D_macro", "W_macro"]].to_numpy(float), ref=FIXED_REF)
+    hv_after = hypervolume_2d_min(after[["D_macro", "W_macro"]].to_numpy(float), ref=FIXED_REF)
+    pareto_after = int(pareto_mask_2d(after[["D_macro", "W_macro"]].to_numpy(float)).sum())
 
     present_work = 0.0
     absence_work = 0.0

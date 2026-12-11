@@ -47,21 +47,21 @@ def synthetic_metrics(tv_cfg, svb_cfg, ev_cfg, use_new_tv=False):
     """Fictional arithmetic for testing the container format and exact commit."""
     tv, svb, ev = (int(tv_cfg[3:]), int(svb_cfg[4:]), int(ev_cfg[3:]))
     d = (9 - (tv + svb + ev) + 2 * int((tv + ev) % 3 == 0)) * 0.0014 + 0.010
-    q = 0.375 - 0.005 * (2 * tv + svb + ev) + 0.003 * ((svb + ev) % 2)
-    c = 1.0 - d - q
+    w = 0.375 - 0.005 * (2 * tv + svb + ev) + 0.003 * ((svb + ev) % 2)
+    c = 1.0 - d - w
     total = 391816.0  # Required by the production row-format integrity check.
     return {
         "C_macro": c,
         "D_macro": d,
-        "Q_macro": q,
+        "W_macro": w,
         "PRESENT_C_macro": c,
         "PRESENT_D_macro": d,
-        "PRESENT_Q_macro": q,
+        "PRESENT_W_macro": w,
         "ABSENCE_C_macro": c,
         "ABSENCE_D_macro": d,
-        "ABSENCE_Q_macro": q,
+        "ABSENCE_W_macro": w,
         "weighted_C_total": c * total,
         "weighted_D_total": d * total,
-        "weighted_Q_total": q * total,
+        "weighted_W_total": w * total,
         "weighted_total": total,
     }

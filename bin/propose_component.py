@@ -7,7 +7,6 @@ import argparse
 import json
 import sys
 
-import numpy as np
 from pathlib import Path
 from importlib.metadata import version
 from typing import Any
@@ -18,7 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from lib.cache_ehvi.checkpoint import atomic_json, read_tsv_auto, reconcile_uncommitted_scan_state, sha256_file
-from lib.cache_ehvi.composition import FIXED_REF, hypervolume_2d_min
+from lib.cache_ehvi.composition import FIXED_REF, hypervolume_2d_min, read_observed_tsv
 from lib.cache_ehvi.release_contract import ACQUISITION_META, STRATEGIES, VERSION, json_digest, validate_scoring_state
 from lib.cache_ehvi.optimizer import (
     EXACT_WORK_BUDGET_SECONDS,
@@ -26,6 +25,7 @@ from lib.cache_ehvi.optimizer import (
     LOW_GAIN_PATIENCE,
     LOW_GAIN_THRESHOLD,
     OBS_COMPONENT_COL,
+    OBSERVED_TRIPLET_COLUMNS,
     FeatureEncoder,
     evaluate_stopping_rules,
     load_registry,
@@ -90,18 +90,16 @@ def propose(
         },
     }
     observed_digest = validate_scoring_state(state, observed_path, acquisition_strategy, contract, budget_seconds)
+    observed = read_observed_tsv(observed_path, OBSERVED_TRIPLET_COLUMNS)
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     acq_dir = outdir / "acquisition"
     acq_dir.mkdir(parents=True, exist_ok=True)
 
     iteration = int(state["next_iteration"])
-    observed = read_tsv_auto(observed_path, float_precision="round_trip")
     if len(observed) != int(state["exact_rows"]):
         raise RuntimeError(f"STATE_EXACT_ROW_COUNT_MISMATCH: {len(observed)} != {state['exact_rows']}")
-    if not np.isfinite(observed[["D_macro", "Q_macro"]].to_numpy(dtype=float)).all():
-        raise ValueError("OBSERVED_NONFINITE")
-    if observed["triplet"].isna().any() or observed["triplet"].duplicated().any():
+    if observed["triplet"].duplicated().any():
         raise RuntimeError("STATE_EXACT_DUPLICATE_TRIPLET")
 
     observed_cache = {
@@ -120,7 +118,7 @@ def propose(
     remaining = remaining_registry(registry, observed)
     cum_work = float(state["cumulative_exact_work_seconds"])
     prior_streak = int(state.get("low_gain_streak", 0))
-    current_hv = hypervolume_2d_min(observed[["D_macro", "Q_macro"]].to_numpy(float), ref=FIXED_REF)
+    current_hv = hypervolume_2d_min(observed[["D_macro", "W_macro"]].to_numpy(float), ref=FIXED_REF)
 
     atomic_json({
         "schema_version": VERSION,

@@ -1,6 +1,6 @@
 # Third-party notices
 
-CACHE-EHVI v0.2.0 references third-party software for installation and execution. The referenced projects retain their own copyright and license terms. This notice covers the references in the release. The distribution does not include their runtimes, Python wheels, GitHub Actions source, matching adapters, or container images.
+CACHE-EHVI v0.2.1 references third-party software for installation and execution. The referenced projects retain their own copyright and license terms. This notice covers the references in the release. The distribution does not include their runtimes, Python wheels, GitHub Actions source, matching adapters, or container images.
 
 | Dependency | Attribution and terms |
 | --- | --- |

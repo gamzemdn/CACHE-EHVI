@@ -1,5 +1,11 @@
 # CACHE-EHVI release notes
 
+## v0.2.1
+
+- Use W for Wrong Consensus in exact tables, fixtures, and documentation. The [column mapping](docs/INPUTS.md#wrong-consensus-columns) documents the four historical input aliases.
+- Read authorized historical observations and trusted composer metrics in their original format. Check for duplicate headers, conflicting aliases and missing required fields.
+- Keep acquisition, recomposition and stopping calculations unchanged. Checkpoint and Nextflow cache reuse still require the original release and matching input bytes.
+
 ## v0.2.0
 
 Source repository [gamzemdn/CACHE-EHVI](https://github.com/gamzemdn/CACHE-EHVI). The original project software and accompanying documentation use the [MIT license](LICENSE).

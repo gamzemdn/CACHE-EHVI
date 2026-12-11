@@ -1,18 +1,20 @@
-# CACHE-EHVI v0.2.0
+# CACHE-EHVI v0.2.1
 
 CACHE-EHVI selects the next framework component using expected hypervolume gain (EHG) per predicted exact evaluation second. Hypervolume measures the area covered by the current solutions in a two-objective search. Nextflow runs the proposal, exact recomposition and checkpoint commit as three dependent tasks.
 
 B1 is the default Nextflow acquisition strategy (`--acquisition_strategy b1`). B4 Exact (`--acquisition_strategy b4_exact`) is optional. B2, B3, and B4 Stop-only are experimental Python implementations.
 
-Source repository for release tag `v0.2.0` [gamzemdn/CACHE-EHVI](https://github.com/gamzemdn/CACHE-EHVI). Original project software and accompanying documentation are available under the [MIT license](LICENSE). External dependencies retain their own terms. [Third-party notices](THIRD_PARTY_NOTICES.md)
+Source repository [gamzemdn/CACHE-EHVI](https://github.com/gamzemdn/CACHE-EHVI). Original project software and accompanying documentation are available under the [MIT license](LICENSE). External dependencies retain their own terms. [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+The ordered objectives are macro disagreement (`D_macro`) and macro Wrong Consensus (`W_macro`). New exact tables use the W names. The [input contract](docs/INPUTS.md#wrong-consensus-columns) lists aliases for reading archived inputs, and the [checkpoint notes](docs/CHECKPOINTS.md) describe version-specific resume.
 
 ## Validation and scope
 
-This research implementation was validated in an isolated Linux environment. The synthetic smoke tested both acquisition strategies, exact recomposition, checkpoint commits, and resume. One authorized CA31 historical checkpoint validated production integration with a previously fitted GP and matched Monte Carlo draws. B1 and B4 Exact agreed on the selected component, the formal raw maximum, and the stopping decision at that checkpoint.
+The Linux synthetic smoke covers both acquisition strategies, exact recomposition, checkpoint commits, and resume. The v0.2.0 production canary used one authorized CA31 historical checkpoint with a previously fitted GP and matched Monte Carlo draws. B1 and B4 Exact agreed on the selected component, the formal raw maximum, and the stopping decision at that checkpoint. v0.2.1 updates the notation and retains the acquisition and recomposition calculations.
 
 The pruning argument assumes admissible bounds for the same fixed samples and a shared scoring and tie-breaking contract. Float64 agreement was checked empirically. A pruned row reports an upper bound with an empty exact-score field. Fewer hypervolume evaluations measure reduced work. This release validation does not establish a measured acquisition speedup.
 
-Production requires authorized CA31-compatible inputs. General-purpose datasets and arbitrary VCF inputs are outside the supported scope. Docker, SLURM, and GitHub-hosted CI are unvalidated.
+Production requires authorized CA31-compatible inputs. General-purpose datasets and arbitrary VCF inputs are outside the supported scope. Docker and SLURM are unvalidated. This version has local Linux test coverage.
 
 ## Local quickstart on Linux x86-64
 

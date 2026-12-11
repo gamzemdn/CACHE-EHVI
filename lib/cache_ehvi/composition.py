@@ -13,6 +13,7 @@ import csv
 import gzip
 import hashlib
 import json
+import math
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -20,6 +21,8 @@ from typing import Any, Iterable
 
 import numpy as np
 import pandas as pd
+
+from .checkpoint import is_gzip_file, read_tsv_auto
 
 SAMPLES: tuple[str, ...] = ("HG002", "HG00514", "NA12878", "NA19240")
 CONDITIONS: tuple[str, ...] = ("20xA", "20xB", "25xA", "25xB", "40x", "50x")
@@ -46,26 +49,85 @@ FIXED_REF: np.ndarray = np.asarray(
 METRIC_COLS: tuple[str, ...] = (
     "C_macro",
     "D_macro",
-    "Q_macro",
+    "W_macro",
     "PRESENT_C_macro",
     "PRESENT_D_macro",
-    "PRESENT_Q_macro",
+    "PRESENT_W_macro",
     "ABSENCE_C_macro",
     "ABSENCE_D_macro",
-    "ABSENCE_Q_macro",
+    "ABSENCE_W_macro",
     "weighted_C_total",
     "weighted_D_total",
-    "weighted_Q_total",
+    "weighted_W_total",
     "weighted_total",
 )
 
+WRONG_CONSENSUS_ALIASES = {
+    "Q_macro": "W_macro",
+    "PRESENT_Q_macro": "PRESENT_W_macro",
+    "ABSENCE_Q_macro": "ABSENCE_W_macro",
+    "weighted_Q_total": "weighted_W_total",
+}
+
 BASELINE_TRIPLET = "TV00_BASELINE|SVB00_BASELINE|EV00_BASELINE"
+
+
+def _require_columns(fields: Iterable[str], required: Iterable[str]) -> None:
+    missing = sorted(set(required) - set(fields))
+    if missing:
+        raise ValueError(f"MISSING_OBJECTIVE_FIELDS: {', '.join(missing)}")
+
+
+def _check_alias_agreement(values, legacy: str, canonical: str) -> None:
+    old = np.asarray(values[legacy], dtype=np.float64)
+    new = np.asarray(values[canonical], dtype=np.float64)
+    if not np.isfinite(old).all() or not np.array_equal(old.view(np.uint64), new.view(np.uint64)):
+        raise ValueError(f"CONFLICTING_OBJECTIVE_ALIASES: {legacy}, {canonical}")
+
+
+def _normalize_objective_columns(frame: pd.DataFrame) -> pd.DataFrame:
+    rename = {}
+    drop = []
+    for legacy, canonical in WRONG_CONSENSUS_ALIASES.items():
+        if legacy in frame.columns:
+            if canonical in frame.columns:
+                _check_alias_agreement(frame, legacy, canonical)
+                drop.append(legacy)
+            else:
+                rename[legacy] = canonical
+    return frame.drop(columns=drop).rename(columns=rename) if drop or rename else frame
+
+
+def _validate_observed_values(frame: pd.DataFrame, required: tuple[str, ...], metrics: tuple[str, ...]) -> None:
+    _require_columns(frame.columns, required)
+    absent = frame[list(required)].isna().any()
+    if absent.any():
+        raise ValueError(f"MISSING_OBSERVED_VALUES: {', '.join(absent.index[absent])}")
+    if not np.isfinite(frame[list(metrics)].to_numpy(dtype=np.float64)).all():
+        raise ValueError("OBSERVED_NONFINITE")
+
+
+def read_observed_tsv(path: Path, required_columns: Iterable[str]) -> pd.DataFrame:
+    """Read exact observations in their original row order with canonical metric names."""
+    opener = gzip.open if is_gzip_file(path) else open
+    with opener(path, "rt", encoding="utf-8-sig", newline="") as stream:
+        header = next((row for row in csv.reader(stream, delimiter="\t") if row), [])
+    if len(header) != len(set(header)):
+        raise ValueError("DUPLICATE_OBSERVED_HEADER")
+    if not header or any(not name for name in header):
+        raise ValueError("INVALID_OBSERVED_HEADER")
+    frame = read_tsv_auto(path, float_precision="round_trip")
+    if list(frame.columns) != header:
+        raise ValueError("INVALID_OBSERVED_HEADER")
+    frame = _normalize_objective_columns(frame)
+    _validate_observed_values(frame, (*required_columns, *METRIC_COLS), METRIC_COLS)
+    return frame
 
 
 def pareto_mask_2d(points: np.ndarray) -> np.ndarray:
     """Return strict 2D minimization Pareto mask in O(n log n).
 
-    Numerically identical (D, Q/W) pairs remain both nondominated, matching the
+    Numerically identical (D, W) pairs remain both nondominated, matching the
     authoritative CA31 operating-point and v3 trajectory audits.
     """
     v = np.asarray(points, dtype=np.float64)
@@ -106,11 +168,11 @@ def pareto_front_2d(points: np.ndarray, ref: np.ndarray | None = None) -> np.nda
     order = np.lexsort((v[:, 1], v[:, 0]))
     v = v[order]
     out: list[tuple[float, float]] = []
-    best_q = np.inf
-    for d, q in v:
-        if q < best_q:
-            out.append((float(d), float(q)))
-            best_q = float(q)
+    best_w = np.inf
+    for d, w in v:
+        if w < best_w:
+            out.append((float(d), float(w)))
+            best_w = float(w)
     return np.asarray(out, dtype=np.float64)
 
 
@@ -132,16 +194,11 @@ def select_operating_points(
     tol: float = 2e-12,
 ) -> dict[str, Any]:
     """Select Macro-Safe-D and W-Protected points over all exact configurations."""
-    work = df.copy()
-    for w_col, q_col in (
-        ("W_macro", "Q_macro"),
-        ("PRESENT_W_macro", "PRESENT_Q_macro"),
-        ("ABSENCE_W_macro", "ABSENCE_Q_macro"),
-    ):
-        if w_col not in work.columns and q_col in work.columns:
-            work[w_col] = work[q_col]
-        elif q_col not in work.columns and w_col in work.columns:
-            work[q_col] = work[w_col]
+    if not df.columns.is_unique:
+        raise ValueError("DUPLICATE_OBSERVED_HEADER")
+    work = _normalize_objective_columns(df)
+    metrics = ("D_macro", "W_macro", "PRESENT_W_macro", "ABSENCE_W_macro")
+    _validate_observed_values(work, ("triplet", *metrics), metrics)
 
     base_rows = work.loc[work["triplet"].astype(str) == baseline_triplet]
     if len(base_rows) != 1:
@@ -353,7 +410,20 @@ class ComponentBitsetEngine:
 
     def compose_triplet(self, tv_cfg: str, svb_cfg: str, ev_cfg: str) -> dict[str, float]:
         """Recompute all 13 exact metrics for a (TV, SVB, EV) configuration triplet."""
-        return dict(self._compose_fn(tv_cfg, svb_cfg, ev_cfg, use_new_tv=False))
+        metrics = dict(self._compose_fn(tv_cfg, svb_cfg, ev_cfg, use_new_tv=False))
+        for legacy, canonical in WRONG_CONSENSUS_ALIASES.items():
+            if legacy in metrics:
+                if canonical in metrics:
+                    _check_alias_agreement(metrics, legacy, canonical)
+                else:
+                    metrics[canonical] = metrics[legacy]
+                del metrics[legacy]
+        _require_columns(metrics, METRIC_COLS)
+        for name in METRIC_COLS:
+            value = metrics[name]
+            if value is None or not math.isfinite(float(value)):
+                raise ValueError(f"INVALID_COMPOSED_METRIC: {name}")
+        return metrics
 
     def regress_observed_dataframe(
         self,
@@ -467,8 +537,8 @@ class ComponentBitsetEngine:
             raise RuntimeError("NEW_EXACT_DUPLICATE")
         if set(new_df["triplet"]) & set(observed["triplet"].astype(str)):
             raise RuntimeError("NEW_EXACT_OVERLAPS_OBSERVED")
-        if not np.allclose(new_df["C_macro"] + new_df["D_macro"] + new_df["Q_macro"], 1.0, atol=2e-12, rtol=0):
-            raise RuntimeError("NEW_EXACT_CDQ_IDENTITY_FAIL")
+        if not np.allclose(new_df["C_macro"] + new_df["D_macro"] + new_df["W_macro"], 1.0, atol=2e-12, rtol=0):
+            raise RuntimeError("NEW_EXACT_CDW_IDENTITY_FAIL")
         if not np.allclose(new_df["weighted_total"], 391816.0, atol=1e-8, rtol=0):
             raise RuntimeError("NEW_EXACT_WEIGHTED_TOTAL_FAIL")
         return new_df[list(observed.columns)]

@@ -1,4 +1,4 @@
-# CACHE-EHVI v0.2.0 public artifact inventory
+# CACHE-EHVI v0.2.1 public artifact inventory
 
 The [artifact manifest](PUBLIC_ARTIFACT_MANIFEST.json) lists the payload files by relative path, byte size, and SHA-256. It excludes its own entry. The inventory covers the research implementation release.
 

@@ -3,6 +3,7 @@
 
 import csv
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -77,6 +78,34 @@ def run(root):
     meta = read(source / "acquisition_scan.json")
     print("PASS split decision", prop[0]["selected_component_id"], prop[0]["raw_max_component_id"],
           "bounded", len(bounded), "of", len(rows), "HV calls", len(rows) * 32, "to", meta["hv_evaluations"])
+
+    legacy_observed = root / "legacy-observed.tsv"
+    header, data = (b4 / "observed.tsv").read_bytes().split(b"\n", 1)
+    aliases = {
+        b"W_macro": b"Q_macro", b"PRESENT_W_macro": b"PRESENT_Q_macro",
+        b"ABSENCE_W_macro": b"ABSENCE_Q_macro", b"weighted_W_total": b"weighted_Q_total",
+    }
+    legacy_header = b"\t".join(aliases.get(name, name) for name in header.split(b"\t"))
+    legacy_observed.write_bytes(legacy_header + b"\n" + data)
+    legacy_state = root / "legacy-state.json"
+    state_data = read(b4 / "state.json")
+    state_data["acquisition_checkpoint"]["observed_sha256"] = hashlib.sha256(legacy_observed.read_bytes()).hexdigest()
+    state_data["exact_file"] = str(legacy_observed)
+    legacy_state.write_text(json.dumps(state_data))
+    legacy_run = [NEXTFLOW, "run", ROOT / "main.nf", "-profile", "smoke", "-entry", "SMOKE",
+                  "--fixture_dir", b4, "--acquisition_strategy", "b4_exact", "--python", PYTHON,
+                  "--observed_exact", legacy_observed, "--state_file", legacy_state,
+                  "--outdir", root / "legacy"]
+    cmd(legacy_run, session)
+    assert read(root / "legacy/proposal/proposal/proposal.json") == prop[1]
+    canonical_frozen = root / "b4/commit/iteration_commit/scientific_frozen"
+    legacy_frozen = root / "legacy/commit/iteration_commit/scientific_frozen"
+    for path in canonical_frozen.glob("exact_observed_objective_set_*.tsv.gz"):
+        assert gzip.decompress(path.read_bytes()) == gzip.decompress((legacy_frozen / path.name).read_bytes())
+        assert gzip.decompress(path.read_bytes()).split(b"\n", 1)[0] == header
+    assert (legacy_frozen / "new_exact_triplets.tsv").read_bytes() == (canonical_frozen / "new_exact_triplets.tsv").read_bytes()
+    assert legacy_observed.read_bytes() == legacy_header + b"\n" + data
+    print("PASS legacy Q aliases through Nextflow with identical proposal and canonical W outputs")
 
     runner = [PYTHON, ROOT / "bin/run_cache_ehvi_pipeline.py", "--fixture-dir", b4,
               "--run-dir", root / "sequence", "--profile", "smoke", "--nextflow", NEXTFLOW]

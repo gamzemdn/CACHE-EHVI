@@ -78,7 +78,7 @@ def adapt_scores(scores, decision, remaining, unlock, iteration):
 def score_b4_exact(observed, remaining, encoder, iteration, acq_dir, threads,
                    frozen_state_path=None, frozen_meta_path=None):
     x = encoder.build_training_X(observed)
-    y = observed[["D_macro", "Q_macro"]].to_numpy(dtype=np.float64)
+    y = observed[["D_macro", "W_macro"]].to_numpy(dtype=np.float64)
     if not np.isfinite(x).all() or not np.isfinite(y).all():
         raise ValueError("TRAINING_NONFINITE")
     if len(np.unique(x, axis=0)) != len(x):

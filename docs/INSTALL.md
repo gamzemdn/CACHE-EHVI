@@ -1,6 +1,6 @@
-# Install and run CACHE-EHVI v0.2.0
+# Install and run CACHE-EHVI v0.2.1
 
-Use a local copy of the release tree. After the tag is published, select `v0.2.0` in the [source repository](https://github.com/gamzemdn/CACHE-EHVI).
+Use a local copy of the release tree. After the tag is published, select `v0.2.1` in the [source repository](https://github.com/gamzemdn/CACHE-EHVI).
 
 The local package targets Linux x86-64 with glibc at least 2.28, CPython 3.11.16, Java 17, Bash 4 or later, curl and coreutils. The smoke validation used Ubuntu 22.04.5, OpenJDK 17.0.21.1 and Nextflow 25.10.9. The installer checks the SHA-256 of the official standalone Nextflow release, and the lock pins all 28 Python wheel versions and their SHA-256 values. Setup requires network access to public dependency sources unless the verified installer artifact and exact wheels are provided offline. The smoke generates fixture files locally and runs offline.
 
@@ -49,6 +49,6 @@ Run the same arguments with a higher target to advance further. The launcher for
 
 ## Optional deployment templates
 
-Docker, SLURM, and GitHub-hosted CI are unvalidated. The Dockerfile template expects a pinned CPython base image and installs the same lock. The Docker profile requires a digest-pinned image containing that environment and a Python executable inside it. Keep `--python python3` with that profile. No image or binary is bundled. A deployment must test permissions, staged inputs and digest stability. The SLURM template expects a user-provided queue and the same Java and Python environments available on the submitted nodes. Neither template expands the validated scope.
+Docker and SLURM are unvalidated. The Dockerfile template expects a pinned CPython base image and installs the same lock. The Docker profile requires a digest-pinned image containing that environment and a Python executable inside it. Keep `--python python3` with that profile. No image or binary is bundled. A deployment must test permissions, staged inputs and digest stability. The SLURM template expects a user-provided queue and the same Java and Python environments available on the submitted nodes. Neither template expands the validated scope. v0.2.1 validation used the smoke profile on Linux. A GitHub-hosted run for v0.2.1 is a separate check.
 
 The sequential launcher supplies no measured exact component work for B4. The direct `ACQUIRE_ONE` parameter `component_work_json` accepts independently supplied measurements for either method. Use that route when the measured-work budget determines stopping. Trusted B1 archive replay retains the historical score import and ranking behavior. It is not a new score comparison or archive certification.

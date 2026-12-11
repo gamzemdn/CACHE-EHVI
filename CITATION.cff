@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use CACHE-EHVI, please cite this software and the associated research study."
 title: "CACHE-EHVI: Truth-state-aware SV benchmarking and cache-aware multi-objective optimization"
 type: software
-version: "0.2.0"
+version: "0.2.1"
 license: MIT
 repository-code: https://github.com/gamzemdn/CACHE-EHVI
 authors:
