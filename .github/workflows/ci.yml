@@ -35,3 +35,4 @@ jobs:
         run: |
           python -B -m unittest discover -s tests -v
           python -B tests/integration_smoke.py
+          python -B tests/generic/integration_nextflow.py --nextflow "$RUNNER_TEMP/bin/nextflow" --scratch "$RUNNER_TEMP/generic-nf"

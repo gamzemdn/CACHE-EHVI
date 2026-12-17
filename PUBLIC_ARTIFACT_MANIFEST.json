@@ -1,28 +1,28 @@
 {
   "manifest_schema_version": 1,
   "package": "CACHE-EHVI",
-  "version": "0.2.1",
-  "release_tag": "v0.2.1",
+  "version": "0.3.0",
+  "release_tag": "v0.3.0",
   "license": "MIT",
   "repository_code": "https://github.com/gamzemdn/CACHE-EHVI",
   "status": "release_candidate",
-  "file_count": 55,
-  "size_bytes": 320584,
+  "file_count": 100,
+  "size_bytes": 530110,
   "files": {
     ".github/workflows/ci.yml": {
-      "sha256": "73cab440d3f3bd1d944929236536aea990521099a2c9a5c50f06eae711a22279",
-      "size_bytes": 1288
+      "sha256": "92307375b48e99cc2f768f93c7d17c7f228c64f2da0943b940fcdfc202ee1e16",
+      "size_bytes": 1421
     },
     ".gitignore": {
       "sha256": "48b1cd46bb4d48e0a2a8b1721241582942c914cfe159da9903b6be9276058eb2",
       "size_bytes": 676
     },
     "CHANGELOG.md": {
-      "sha256": "15a31199d6c9ef67476bf883890b0a7d7a36cc38f3ac8d74358466a3fc25b952",
-      "size_bytes": 1696
+      "sha256": "6c00fee0823d6718b83febf66663c30c388e0c82dbed49be4d47a05ff366cfb7",
+      "size_bytes": 4290
     },
     "CITATION.cff": {
-      "sha256": "b5ec4064f6252d9185f057333b41d2d589098fe2dce87196c7affeb42b4d3b2b",
+      "sha256": "7cf4b003ce4ce7a04b275b6568e912df360bdb7b9d7affa4098e68ed8f0064a6",
       "size_bytes": 601
     },
     "LICENSE": {
@@ -30,12 +30,12 @@
       "size_bytes": 1068
     },
     "PUBLIC_RELEASE_FILE_INVENTORY.md": {
-      "sha256": "7dfecfa2cc259ef3d1dddec9c05fb42f4cbf63471b2a5614c614582ecc757b02",
-      "size_bytes": 1513
+      "sha256": "5d15e89e2bf2a9cb83076676dc3414936d2feacace48c62da895f6de5575cd01",
+      "size_bytes": 2858
     },
     "README.md": {
-      "sha256": "addd3d370bd465a4fa832c7f5a7f8c21f31d62b6fbe4e285978d9413cd7d0e44",
-      "size_bytes": 4405
+      "sha256": "58596312054de6f863945bde92174fe42b8931227c9a67c3ac6e0430aa8f422f",
+      "size_bytes": 5747
     },
     "THIRD_PARTY_NOTICES.md": {
       "sha256": "7ae83ba3c2eeb4da43dcb29505097fc27170579ad6e89414e47b6b915692a5c6",
@@ -69,6 +69,10 @@
       "sha256": "a34fe9360af8aad9fab9fce9f61fbfa25768265285a77172384b581c79414e30",
       "size_bytes": 13535
     },
+    "bin/run_generic.py": {
+      "sha256": "c831dfeaf7dd35a6756fa2a6cd6d5b7bcb6e931c8b0eed7e5b79f2ff1ed1875e",
+      "size_bytes": 1314
+    },
     "conf/docker.config": {
       "sha256": "7fdc1369f53183df5b1a76f5b79bbadcf307f281990f4edf92dcac97d5c869cd",
       "size_bytes": 131
@@ -98,16 +102,44 @@
       "size_bytes": 5942
     },
     "docs/INSTALL.md": {
-      "sha256": "cc0f70fef3f1ace8a7f41dbd72957dde0b4eac5ebfa4831bc355711d2d2f22c2",
-      "size_bytes": 5234
+      "sha256": "6e526864dbf59de23dd7653a3a53c87e38474d6843fb17ce369fd8aae59c7025",
+      "size_bytes": 6409
     },
     "docs/PORTABILITY.md": {
-      "sha256": "88b463f170349acf4300aba0dd7b4191f1b1454949f9d6a263e352a174e4cb52",
-      "size_bytes": 7678
+      "sha256": "1b0b06f708486fa474d73b975cfe19251205bd44c460216a94f6a4fd491bb3aa",
+      "size_bytes": 8514
     },
     "docs/REDISTRIBUTION.md": {
       "sha256": "0f110e3f28449fcfd38245560f70465d8df60e6dd50a54715a32ec2256e6c029",
       "size_bytes": 5844
+    },
+    "docs/generic/ADAPTER_DEVELOPMENT_GUIDE.md": {
+      "sha256": "9619da31dbdbf9c483aa2e8eafc3f5860421ddd82c0422e6bd1f5a925e0ace2d",
+      "size_bytes": 4907
+    },
+    "docs/generic/CONFIGURATION_SCHEMA.md": {
+      "sha256": "e0292a7684706b68a8d4dd5b5f763334fee6f9bdf786cff6f47563afe7076b9f",
+      "size_bytes": 6015
+    },
+    "docs/generic/INPUT_AND_VERDICT_FORMATS.md": {
+      "sha256": "4f74eb87433f8109a1fdc861e9774c8a894ddf9e781f6c59e69f88f3cc411a1d",
+      "size_bytes": 4527
+    },
+    "docs/generic/LEGACY_COMPATIBILITY.md": {
+      "sha256": "9700984274c6a63a22a3d7f9e14c1ec8ba4f60b9a865261fe0ae8cd1410b0b68",
+      "size_bytes": 3639
+    },
+    "docs/generic/SCIENTIFIC_ASSUMPTIONS_AND_LIMITATIONS.md": {
+      "sha256": "27d8084b3691b081356421c1d537feda60e6b68444a822f1b0359eb10eb52f59",
+      "size_bytes": 5283
+    },
+    "docs/generic/USER_GUIDE.md": {
+      "sha256": "66358af8665d43ffa93f68a4bc538fc56a357b1fd226bb42b03dc337c6e067a2",
+      "size_bytes": 5711
+    },
+    "docs/generic/VALIDATION_AND_REPRODUCIBILITY.md": {
+      "sha256": "68d1f0bcfc716bc009018fd62d6a26f41a49384740607b3b02d7a2d09677cb79",
+      "size_bytes": 3073
     },
     "envs/linux-x86_64-py311.lock": {
       "sha256": "32b2f5a3cc9ae45745a79f62a09312c127b96dde71baff35ce3dd9b230957520",
@@ -116,6 +148,106 @@
     "examples/acquire-authorized.json": {
       "sha256": "184288315e455c783f1128b7f04ae83022e1a8172c33b50ac8d2ff70dbbf5b0e",
       "size_bytes": 549
+    },
+    "examples/generic/README.md": {
+      "sha256": "9afa0cda6beaf293d50bb60846482ed776f549f47ee2ec7c2be992d6a14c1901",
+      "size_bytes": 2221
+    },
+    "examples/generic/four-frameworks/SyntheticA.verdicts.tsv": {
+      "sha256": "dfac93d05acdb34c462efdcf4d75f0d0f53962da24a138489ab4fb5c0127c5df",
+      "size_bytes": 4190
+    },
+    "examples/generic/four-frameworks/SyntheticA.work.tsv": {
+      "sha256": "ffd3bee644c4684f1ba2e43685238324018bb2722643a324ca2b1d3927e0b362",
+      "size_bytes": 117
+    },
+    "examples/generic/four-frameworks/SyntheticB.verdicts.tsv": {
+      "sha256": "f3f490ea8727b70b5765e08b3f1871286bc1a66d4fc8a750628cb5d47b453fec",
+      "size_bytes": 4062
+    },
+    "examples/generic/four-frameworks/SyntheticB.work.tsv": {
+      "sha256": "74adc4d07a98435c4716beee1b60c693a801a6170f3021fbfee2c444f8614225",
+      "size_bytes": 113
+    },
+    "examples/generic/four-frameworks/SyntheticC.verdicts.tsv": {
+      "sha256": "3073f92b1e235d916724ad987c96ea4ad02f3214156303611a30fa59c72d0f8e",
+      "size_bytes": 4050
+    },
+    "examples/generic/four-frameworks/SyntheticC.work.tsv": {
+      "sha256": "fe56c2dcce0fa4ee15330584272eea7a3bb4516e69e1542131f71be8add92971",
+      "size_bytes": 113
+    },
+    "examples/generic/four-frameworks/SyntheticD.verdicts.tsv": {
+      "sha256": "7338c1bc9d36785c565bd4459c04c646e6d0c89ba98cfa9ba292a8bc86c6d6e0",
+      "size_bytes": 4056
+    },
+    "examples/generic/four-frameworks/SyntheticD.work.tsv": {
+      "sha256": "0823813cf8070b64cae757c3fe3aed677aee5819a3fe2c55cb2902768956a557",
+      "size_bytes": 113
+    },
+    "examples/generic/four-frameworks/config.json": {
+      "sha256": "12411e3a0d457cab20fc5ad64d3a53ea97f39c8ce558489550ce0e61809c2b38",
+      "size_bytes": 7339
+    },
+    "examples/generic/four-frameworks/truth.tsv": {
+      "sha256": "bfe1c05ad6f4037888a7216d2d621bfbc4fb282f0c1a840a391300fe1e4696fa",
+      "size_bytes": 931
+    },
+    "examples/generic/three-frameworks/SyntheticBenchmark.verdicts.tsv": {
+      "sha256": "4ca5d1a1c387707f50319a4e64c1bcbeba119dce8a578fc4ff5966675599e10c",
+      "size_bytes": 5192
+    },
+    "examples/generic/three-frameworks/SyntheticBenchmark.work.tsv": {
+      "sha256": "9ecc6d8344fd24b368aa9ce417131e7280c7bef3e6a4738dffde6e8648b730ac",
+      "size_bytes": 145
+    },
+    "examples/generic/three-frameworks/SyntheticMatcher.verdicts.tsv": {
+      "sha256": "c0326e295293b04d5b19f8abcbd9cd9f723ba2d8fde15ba5236abef83ed819cc",
+      "size_bytes": 4910
+    },
+    "examples/generic/three-frameworks/SyntheticMatcher.work.tsv": {
+      "sha256": "12686330f105a4cf35051b96349b0a545567205fe8515b1d94389b0646bf1fde",
+      "size_bytes": 137
+    },
+    "examples/generic/three-frameworks/Truvari.verdicts.tsv": {
+      "sha256": "a754f2d8338d268df1901c783ca259330a4f6eaac90efe3b6aab18595d81ff79",
+      "size_bytes": 3640
+    },
+    "examples/generic/three-frameworks/Truvari.work.tsv": {
+      "sha256": "a60cf16944a5bf5a5e50bff03d3970a15e3c4f53d1cdecb0745d1009634b353f",
+      "size_bytes": 101
+    },
+    "examples/generic/three-frameworks/config.json": {
+      "sha256": "0015d71d393728f47175efb491a827fa29a387fe8d000addcb6a8466c8478d56",
+      "size_bytes": 6543
+    },
+    "examples/generic/three-frameworks/truth.tsv": {
+      "sha256": "bfe1c05ad6f4037888a7216d2d621bfbc4fb282f0c1a840a391300fe1e4696fa",
+      "size_bytes": 931
+    },
+    "examples/generic/truvari-svmaker/SVMaker.verdicts.tsv": {
+      "sha256": "8b44c21cc2e17d51238133a4aa9d70526887bec19c67142474e2d30173051460",
+      "size_bytes": 3610
+    },
+    "examples/generic/truvari-svmaker/SVMaker.work.tsv": {
+      "sha256": "2561a50893a01db19d41df1d6ec770fb1806e82742bb9b9b181c26355c65da49",
+      "size_bytes": 101
+    },
+    "examples/generic/truvari-svmaker/Truvari.verdicts.tsv": {
+      "sha256": "30ca0717886cdc4b882f754d7a9256e35a221434039dff17d6875b40fc425695",
+      "size_bytes": 3610
+    },
+    "examples/generic/truvari-svmaker/Truvari.work.tsv": {
+      "sha256": "a60cf16944a5bf5a5e50bff03d3970a15e3c4f53d1cdecb0745d1009634b353f",
+      "size_bytes": 101
+    },
+    "examples/generic/truvari-svmaker/config.json": {
+      "sha256": "f0627e8f661941cc811fbaa1b11b07ff80ade5b32a69aeccf472c77444b8752c",
+      "size_bytes": 6888
+    },
+    "examples/generic/truvari-svmaker/truth.tsv": {
+      "sha256": "bfe1c05ad6f4037888a7216d2d621bfbc4fb282f0c1a840a391300fe1e4696fa",
+      "size_bytes": 931
     },
     "examples/smoke-b1.json": {
       "sha256": "ff2a07ad2191ef7e724977f779b269fc37d26560acccb429c04661206ae5415e",
@@ -145,6 +277,10 @@
       "sha256": "f25e45614bd7b7f79d20a05f8e1576bff4185905e7d763cf9c83165a5d67b9e3",
       "size_bytes": 41128
     },
+    "generic.nf": {
+      "sha256": "004755b7aa44e93a03205cc375ce71b9328f7f79dfb3e43647887ce785381c56",
+      "size_bytes": 3734
+    },
     "lib/cache_ehvi/__init__.py": {
       "sha256": "91aa2a5c273d6df44d74e48678b6f2d2a932943af1de68776fd53ac78f221f31",
       "size_bytes": 51
@@ -173,9 +309,37 @@
       "sha256": "bc800ac767fcfc7cc418cfa606edb2ad322644adca91210d31e7d0ae204bf6e0",
       "size_bytes": 2689
     },
+    "lib/cache_ehvi_generic/__init__.py": {
+      "sha256": "056cf3cd67337905d25d6d0785bb46b8231e2e7c427e424829a7dd38f0625478",
+      "size_bytes": 92
+    },
+    "lib/cache_ehvi_generic/acquisition.py": {
+      "sha256": "c587a49b0c9d02e279af021036bf48d1aeaabc084a617f4c4d3d0ec51e22d897",
+      "size_bytes": 10012
+    },
+    "lib/cache_ehvi_generic/adapters.py": {
+      "sha256": "ccf3f3fb41aa240a326ae9915a8f1453182ba1130c66541edabd907541c92d6a",
+      "size_bytes": 5079
+    },
+    "lib/cache_ehvi_generic/checkpoint.py": {
+      "sha256": "4348143f0fa604ef2fb410a6c1eac334ce8a70375f89444bf7cff9fbdb864083",
+      "size_bytes": 7535
+    },
+    "lib/cache_ehvi_generic/config.py": {
+      "sha256": "66acf85553f0da6ddee06b7ec2866502984e07350cfbfb2cb70da72ec621a2d9",
+      "size_bytes": 13567
+    },
+    "lib/cache_ehvi_generic/objectives.py": {
+      "sha256": "0a274bed642dce456ad76200738d49a43475a21a655bb94cff7ffcb3da1bb315",
+      "size_bytes": 5833
+    },
+    "lib/cache_ehvi_generic/run.py": {
+      "sha256": "06c7d0bc11245ed4ac09a9bcc4659bb46292bdcf24091903f0c502eabf7f1814",
+      "size_bytes": 11910
+    },
     "main.nf": {
-      "sha256": "365b4f7ceb367f9fe3c946c749615317a7f05c5a9027a4c7c37e027ce4cdd6f2",
-      "size_bytes": 9755
+      "sha256": "c68f67943077e52a81c7e0da723485ef5c310e495f5378955febaafff3df9f6a",
+      "size_bytes": 10139
     },
     "modules/local/commit_iteration.nf": {
       "sha256": "d55a8445dd4bacd3643937385a8d3e038f536364af162d83eb40460a803ef578",
@@ -190,16 +354,20 @@
       "size_bytes": 2042
     },
     "nextflow.config": {
-      "sha256": "5c7cc73a6a0474b7e1bab29645b6d5e75a88866fa43b15cb1d38029c12a698aa",
-      "size_bytes": 1208
+      "sha256": "3707e167b3076ef8657a64f38c87589f43f33ecdb4baeefb654558a0062f86a7",
+      "size_bytes": 1336
     },
     "schemas/checkpoint.schema.json": {
       "sha256": "ab6b0d0b8e2ae5d49d8a56a95f9e7c2cb5b53af6e15d717b27a55bc651a6411c",
       "size_bytes": 1421
     },
+    "schemas/generic-config.schema.json": {
+      "sha256": "7434305a6104821b5973b266fbe9a2f7f89a4052632ca50c91ba2447daeb4c81",
+      "size_bytes": 5614
+    },
     "schemas/params.schema.json": {
-      "sha256": "45fa853cd489a2a72978ead951c7a6c56c849ebe36e645dc89b30569dd26b69a",
-      "size_bytes": 4469
+      "sha256": "749c6ccd112c6092821ac4c8cdd6a8c58b2c318ae24c3785d49405b97785ec5f",
+      "size_bytes": 5617
     },
     "subworkflows/local/acquire_one.nf": {
       "sha256": "d867ba8337d09a8652e5ceb9aacefaad190719a1e0cf2f67b8693f3124e72d9e",
@@ -216,6 +384,18 @@
     "tests/fixtures/synthetic-bundle.sha256": {
       "sha256": "f4cfb5af7eb65fd111b67def35cb2f606e82922c7acbdf7c4d13b7afebdbe4b7",
       "size_bytes": 65
+    },
+    "tests/generic/__init__.py": {
+      "sha256": "c6924e60a78be938cc8935926a5b4e3d37d9c3880bde1b3c30bfe62b2a69e189",
+      "size_bytes": 64
+    },
+    "tests/generic/integration_nextflow.py": {
+      "sha256": "09b2abcf9d8277c74aa7e848cc765f766a113b9eea9a2ecfae4158c7b5633f69",
+      "size_bytes": 4472
+    },
+    "tests/generic/test_generic.py": {
+      "sha256": "76df7940fd2d19a6c0970fa79011ab7ee59387c93043fe6eed16373e74879f16",
+      "size_bytes": 33915
     },
     "tests/integration_smoke.py": {
       "sha256": "d98348a468d43cd611a90cf3ca5a2771d9fd78eb47abe43edeab30c9533629cb",

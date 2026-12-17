@@ -1,6 +1,7 @@
 nextflow.enable.dsl = 2
 
 include { ACQUIRE_ONE_FLOW } from './subworkflows/local/acquire_one'
+include { GENERIC_FLOW } from './generic'
 
 def digest(input) {
     def md = java.security.MessageDigest.getInstance('SHA-256')
@@ -14,6 +15,12 @@ def digest(input) {
 }
 
 def configureAcquisition(synthetic) {
+    if (params.generic_config != null) {
+        error 'USE_ENTRY_GENERIC_FOR_GENERIC_CONFIG'
+    }
+    if (params.generic_trust_executables != false || params.generic_validate_only != false || params.generic_step_limit != null) {
+        error 'USE_ENTRY_GENERIC_FOR_GENERIC_OPTIONS'
+    }
     if (workflow.profile.tokenize(',').contains('docker') &&
         !(params.docker_image?.toString() ==~ /[^\s@]+@sha256:[0-9a-f]{64}/)) {
         error 'DOCKER_TEMPLATE_REQUIRES_DIGEST_PINNED_IMAGE'
@@ -170,6 +177,11 @@ workflow SMOKE {
     main:
     inputs = configureAcquisition(true)
     ACQUIRE_ONE_FLOW(*inputs)
+}
+
+workflow GENERIC {
+    main:
+    GENERIC_FLOW()
 }
 
 workflow {

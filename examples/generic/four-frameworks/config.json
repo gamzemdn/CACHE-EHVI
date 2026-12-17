@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "description": "Four-framework synthetic example with a 1+3+5+2 heterogeneous parameter layout combining automatic grid generation (SyntheticA) and explicit valid component subsets.",
+  "events": "truth.tsv",
+  "output": "../../../runs/generic/four-frameworks",
+  "aggregation": {
+    "samples": {
+      "SampleA": 0.72,
+      "SampleB": 0.28
+    },
+    "coverage": {
+      "20x": 0.35,
+      "45x": 0.65
+    },
+    "classes": {
+      "PRESENT": 0.6,
+      "ABSENCE": 0.4
+    }
+  },
+  "acquisition": {
+    "strategy": "b4_exact",
+    "reference": [
+      1.12,
+      1.07
+    ],
+    "seed": 19,
+    "budget_seconds": 500,
+    "low_gain_threshold": 0,
+    "low_gain_patience": 3,
+    "max_steps": 2
+  },
+  "frameworks": [
+    {
+      "name": "SyntheticA",
+      "description": "Synthetic 1-parameter framework demonstrating automatic Cartesian grid component expansion (not a published benchmarking tool).",
+      "synthetic_demonstration": true,
+      "parameters": [
+        {
+          "name": "parameter_01",
+          "type": "integer",
+          "values": [
+            5,
+            10,
+            15,
+            25
+          ]
+        }
+      ],
+      "cost_prior_seconds": 1.5,
+      "initial_components": [
+        "SyntheticA.0001",
+        "SyntheticA.0002"
+      ],
+      "adapter": {
+        "kind": "precomputed",
+        "verdicts": "SyntheticA.verdicts.tsv",
+        "work": "SyntheticA.work.tsv"
+      }
+    },
+    {
+      "name": "SyntheticB",
+      "description": "Synthetic 3-parameter framework adapter for four-framework consensus validation (not a published benchmarking tool).",
+      "synthetic_demonstration": true,
+      "parameters": [
+        {
+          "name": "parameter_01",
+          "type": "integer",
+          "values": [
+            5,
+            10,
+            15,
+            25
+          ]
+        },
+        {
+          "name": "parameter_02",
+          "type": "categorical",
+          "values": [
+            "strict",
+            "balanced",
+            "relaxed"
+          ]
+        },
+        {
+          "name": "parameter_03",
+          "type": "numeric",
+          "values": [
+            0.1,
+            0.33,
+            0.88
+          ]
+        }
+      ],
+      "cost_prior_seconds": 3.5,
+      "initial_components": [
+        "SyntheticB.c01"
+      ],
+      "adapter": {
+        "kind": "precomputed",
+        "verdicts": "SyntheticB.verdicts.tsv",
+        "work": "SyntheticB.work.tsv"
+      },
+      "components": [
+        {
+          "id": "SyntheticB.c01",
+          "parameters": {
+            "parameter_01": 5,
+            "parameter_02": "balanced",
+            "parameter_03": 0.88
+          }
+        },
+        {
+          "id": "SyntheticB.c02",
+          "parameters": {
+            "parameter_01": 10,
+            "parameter_02": "relaxed",
+            "parameter_03": 0.1
+          }
+        },
+        {
+          "id": "SyntheticB.c03",
+          "parameters": {
+            "parameter_01": 15,
+            "parameter_02": "strict",
+            "parameter_03": 0.33
+          }
+        },
+        {
+          "id": "SyntheticB.c04",
+          "parameters": {
+            "parameter_01": 25,
+            "parameter_02": "balanced",
+            "parameter_03": 0.88
+          }
+        }
+      ]
+    },
+    {
+      "name": "SyntheticC",
+      "description": "Synthetic 5-parameter framework adapter for four-framework consensus validation (not a published benchmarking tool).",
+      "synthetic_demonstration": true,
+      "parameters": [
+        {
+          "name": "parameter_01",
+          "type": "integer",
+          "values": [
+            5,
+            10,
+            15,
+            25
+          ]
+        },
+        {
+          "name": "parameter_02",
+          "type": "categorical",
+          "values": [
+            "strict",
+            "balanced",
+            "relaxed"
+          ]
+        },
+        {
+          "name": "parameter_03",
+          "type": "numeric",
+          "values": [
+            0.1,
+            0.33,
+            0.88
+          ]
+        },
+        {
+          "name": "parameter_04",
+          "type": "integer",
+          "values": [
+            7,
+            12,
+            21
+          ]
+        },
+        {
+          "name": "parameter_05",
+          "type": "categorical",
+          "values": [
+            "strict",
+            "balanced",
+            "relaxed"
+          ]
+        }
+      ],
+      "cost_prior_seconds": 5.5,
+      "initial_components": [
+        "SyntheticC.c01"
+      ],
+      "adapter": {
+        "kind": "precomputed",
+        "verdicts": "SyntheticC.verdicts.tsv",
+        "work": "SyntheticC.work.tsv"
+      },
+      "components": [
+        {
+          "id": "SyntheticC.c01",
+          "parameters": {
+            "parameter_01": 5,
+            "parameter_02": "balanced",
+            "parameter_03": 0.88,
+            "parameter_04": 7,
+            "parameter_05": "balanced"
+          }
+        },
+        {
+          "id": "SyntheticC.c02",
+          "parameters": {
+            "parameter_01": 10,
+            "parameter_02": "relaxed",
+            "parameter_03": 0.1,
+            "parameter_04": 12,
+            "parameter_05": "relaxed"
+          }
+        },
+        {
+          "id": "SyntheticC.c03",
+          "parameters": {
+            "parameter_01": 15,
+            "parameter_02": "strict",
+            "parameter_03": 0.33,
+            "parameter_04": 21,
+            "parameter_05": "strict"
+          }
+        },
+        {
+          "id": "SyntheticC.c04",
+          "parameters": {
+            "parameter_01": 25,
+            "parameter_02": "balanced",
+            "parameter_03": 0.88,
+            "parameter_04": 7,
+            "parameter_05": "balanced"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SyntheticD",
+      "description": "Synthetic 2-parameter framework adapter for four-framework consensus validation (not a published benchmarking tool).",
+      "synthetic_demonstration": true,
+      "parameters": [
+        {
+          "name": "parameter_01",
+          "type": "integer",
+          "values": [
+            5,
+            10,
+            15,
+            25
+          ]
+        },
+        {
+          "name": "parameter_02",
+          "type": "categorical",
+          "values": [
+            "strict",
+            "balanced",
+            "relaxed"
+          ]
+        }
+      ],
+      "cost_prior_seconds": 7.5,
+      "initial_components": [
+        "SyntheticD.c01"
+      ],
+      "adapter": {
+        "kind": "precomputed",
+        "verdicts": "SyntheticD.verdicts.tsv",
+        "work": "SyntheticD.work.tsv"
+      },
+      "components": [
+        {
+          "id": "SyntheticD.c01",
+          "parameters": {
+            "parameter_01": 5,
+            "parameter_02": "balanced"
+          }
+        },
+        {
+          "id": "SyntheticD.c02",
+          "parameters": {
+            "parameter_01": 10,
+            "parameter_02": "relaxed"
+          }
+        },
+        {
+          "id": "SyntheticD.c03",
+          "parameters": {
+            "parameter_01": 15,
+            "parameter_02": "strict"
+          }
+        },
+        {
+          "id": "SyntheticD.c04",
+          "parameters": {
+            "parameter_01": 25,
+            "parameter_02": "balanced"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "description": "Two-framework synthetic example combining Truvari (4 parameters) and SVMaker (10 mixed parameters). All event rows, verdicts, and SVMaker definitions are synthetic validation data.",
+  "events": "truth.tsv",
+  "output": "../../../runs/generic/truvari-svmaker",
+  "aggregation": {
+    "samples": {
+      "SampleA": 0.72,
+      "SampleB": 0.28
+    },
+    "coverage": {
+      "20x": 0.35,
+      "45x": 0.65
+    },
+    "classes": {
+      "PRESENT": 0.6,
+      "ABSENCE": 0.4
+    }
+  },
+  "acquisition": {
+    "strategy": "b4_exact",
+    "reference": [
+      1.12,
+      1.07
+    ],
+    "seed": 19,
+    "budget_seconds": 500,
+    "low_gain_threshold": 0,
+    "low_gain_patience": 3,
+    "max_steps": 2
+  },
+  "frameworks": [
+    {
+      "name": "Truvari",
+      "description": "Four-parameter Truvari configuration space evaluated on synthetic verdict fixtures (not real caller outputs).",
+      "synthetic_demonstration": false,
+      "parameters": [
+        {
+          "name": "refdist",
+          "type": "integer",
+          "values": [
+            100,
+            250,
+            500,
+            850
+          ]
+        },
+        {
+          "name": "pctsize",
+          "type": "numeric",
+          "values": [
+            0.55,
+            0.68,
+            0.82,
+            0.95
+          ]
+        },
+        {
+          "name": "pctseq",
+          "type": "numeric",
+          "values": [
+            0.55,
+            0.68,
+            0.82,
+            0.95
+          ]
+        },
+        {
+          "name": "pctovl",
+          "type": "numeric",
+          "values": [
+            0.55,
+            0.68,
+            0.82,
+            0.95
+          ]
+        }
+      ],
+      "cost_prior_seconds": 1.5,
+      "initial_components": [
+        "Truvari.c01",
+        "Truvari.c02"
+      ],
+      "adapter": {
+        "kind": "precomputed",
+        "verdicts": "Truvari.verdicts.tsv",
+        "work": "Truvari.work.tsv"
+      },
+      "components": [
+        {
+          "id": "Truvari.c01",
+          "parameters": {
+            "refdist": 100,
+            "pctsize": 0.68,
+            "pctseq": 0.82,
+            "pctovl": 0.95
+          }
+        },
+        {
+          "id": "Truvari.c02",
+          "parameters": {
+            "refdist": 250,
+            "pctsize": 0.82,
+            "pctseq": 0.95,
+            "pctovl": 0.55
+          }
+        },
+        {
+          "id": "Truvari.c03",
+          "parameters": {
+            "refdist": 500,
+            "pctsize": 0.95,
+            "pctseq": 0.55,
+            "pctovl": 0.68
+          }
+        },
+        {
+          "id": "Truvari.c04",
+          "parameters": {
+            "refdist": 850,
+            "pctsize": 0.55,
+            "pctseq": 0.68,
+            "pctovl": 0.82
+          }
+        }
+      ]
+    },
+    {
+      "name": "SVMaker",
+      "description": "Synthetic framework adapter created solely to demonstrate a 10-parameter mixed integer/numeric/categorical interface; SVMaker is not an actual published SV benchmarking tool.",
+      "synthetic_demonstration": true,
+      "parameters": [
+        {
+          "name": "parameter_01",
+          "type": "integer",
+          "values": [
+            5,
+            10,
+            15,
+            25
+          ]
+        },
+        {
+          "name": "parameter_02",
+          "type": "categorical",
+          "values": [
+            "strict",
+            "balanced",
+            "relaxed"
+          ]
+        },
+        {
+          "name": "parameter_03",
+          "type": "numeric",
+          "values": [
+            0.1,
+            0.33,
+            0.88
+          ]
+        },
+        {
+          "name": "parameter_04",
+          "type": "integer",
+          "values": [
+            7,
+            12,
+            21
+          ]
+        },
+        {
+          "name": "parameter_05",
+          "type": "categorical",
+          "values": [
+            "strict",
+            "balanced",
+            "relaxed"
+          ]
+        },
+        {
+          "name": "parameter_06",
+          "type": "numeric",
+          "values": [
+            0.1,
+            0.33,
+            0.88
+          ]
+        },
+        {
+          "name": "parameter_07",
+          "type": "integer",
+          "values": [
+            7,
+            12,
+            21
+          ]
+        },
+        {
+          "name": "parameter_08",
+          "type": "categorical",
+          "values": [
+            "strict",
+            "balanced",
+            "relaxed"
+          ]
+        },
+        {
+          "name": "parameter_09",
+          "type": "numeric",
+          "values": [
+            0.1,
+            0.33,
+            0.88
+          ]
+        },
+        {
+          "name": "parameter_10",
+          "type": "integer",
+          "values": [
+            7,
+            12,
+            21
+          ]
+        }
+      ],
+      "cost_prior_seconds": 3.5,
+      "initial_components": [
+        "SVMaker.c01"
+      ],
+      "adapter": {
+        "kind": "precomputed",
+        "verdicts": "SVMaker.verdicts.tsv",
+        "work": "SVMaker.work.tsv"
+      },
+      "components": [
+        {
+          "id": "SVMaker.c01",
+          "parameters": {
+            "parameter_01": 5,
+            "parameter_02": "balanced",
+            "parameter_03": 0.88,
+            "parameter_04": 7,
+            "parameter_05": "balanced",
+            "parameter_06": 0.88,
+            "parameter_07": 7,
+            "parameter_08": "balanced",
+            "parameter_09": 0.88,
+            "parameter_10": 7
+          }
+        },
+        {
+          "id": "SVMaker.c02",
+          "parameters": {
+            "parameter_01": 10,
+            "parameter_02": "relaxed",
+            "parameter_03": 0.1,
+            "parameter_04": 12,
+            "parameter_05": "relaxed",
+            "parameter_06": 0.1,
+            "parameter_07": 12,
+            "parameter_08": "relaxed",
+            "parameter_09": 0.1,
+            "parameter_10": 12
+          }
+        },
+        {
+          "id": "SVMaker.c03",
+          "parameters": {
+            "parameter_01": 15,
+            "parameter_02": "strict",
+            "parameter_03": 0.33,
+            "parameter_04": 21,
+            "parameter_05": "strict",
+            "parameter_06": 0.33,
+            "parameter_07": 21,
+            "parameter_08": "strict",
+            "parameter_09": 0.33,
+            "parameter_10": 21
+          }
+        },
+        {
+          "id": "SVMaker.c04",
+          "parameters": {
+            "parameter_01": 25,
+            "parameter_02": "balanced",
+            "parameter_03": 0.88,
+            "parameter_04": 7,
+            "parameter_05": "balanced",
+            "parameter_06": 0.88,
+            "parameter_07": 7,
+            "parameter_08": "balanced",
+            "parameter_09": 0.88,
+            "parameter_10": 7
+          }
+        }
+      ]
+    }
+  ]
+}

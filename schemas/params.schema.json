@@ -77,11 +77,24 @@
     },
     "frozen_gp_metadata_sha256": {
       "$ref": "#/$defs/sha256"
+    },
+    "generic_config": {
+      "$ref": "#/$defs/path"
+    },
+    "generic_trust_executables": {
+      "type": "boolean",
+      "default": false
+    },
+    "generic_validate_only": {
+      "type": "boolean",
+      "default": false
+    },
+    "generic_step_limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
     }
   },
-  "required": [
-    "outdir"
-  ],
   "dependentRequired": {
     "present_sparse": [
       "absence_sparse"
@@ -106,114 +119,106 @@
     {
       "if": {
         "required": [
-          "fixture_dir"
+          "generic_config"
         ]
       },
       "then": {
         "not": {
           "anyOf": [
-            {
-              "required": [
-                "component_bundle"
-              ]
-            },
-            {
-              "required": [
-                "acq_registry"
-              ]
-            },
-            {
-              "required": [
-                "acq_x2601"
-              ]
-            },
-            {
-              "required": [
-                "acq_mapping"
-              ]
-            },
-            {
-              "required": [
-                "acq_feature_table"
-              ]
-            },
-            {
-              "required": [
-                "reuse_scores"
-              ]
-            },
-            {
-              "required": [
-                "present_sparse"
-              ]
-            },
-            {
-              "required": [
-                "absence_sparse"
-              ]
-            },
-            {
-              "required": [
-                "frozen_gp_dir"
-              ]
-            },
-            {
-              "required": [
-                "frozen_gp_state_sha256"
-              ]
-            },
-            {
-              "required": [
-                "frozen_gp_metadata_sha256"
-              ]
-            }
+            { "required": ["fixture_dir"] },
+            { "required": ["state_file"] },
+            { "required": ["observed_exact"] },
+            { "required": ["component_bundle"] },
+            { "required": ["bundle_manifest_sha256"] },
+            { "required": ["acq_registry"] },
+            { "required": ["acq_x2601"] },
+            { "required": ["acq_mapping"] },
+            { "required": ["acq_feature_table"] },
+            { "required": ["reuse_scores"] },
+            { "required": ["present_sparse"] },
+            { "required": ["absence_sparse"] },
+            { "required": ["component_work_json"] },
+            { "required": ["frozen_gp_dir"] },
+            { "required": ["frozen_gp_state_sha256"] },
+            { "required": ["frozen_gp_metadata_sha256"] }
           ]
         }
       },
       "else": {
         "required": [
-          "state_file",
-          "observed_exact",
-          "component_bundle",
-          "bundle_manifest_sha256",
-          "acq_registry",
-          "acq_x2601",
-          "acq_mapping",
-          "acq_feature_table"
-        ]
-      }
-    },
-    {
-      "if": {
-        "required": [
-          "acquisition_strategy"
+          "outdir"
         ],
-        "properties": {
-          "acquisition_strategy": {
-            "const": "b4_exact"
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "fixture_dir"
+              ]
+            },
+            "then": {
+              "not": {
+                "anyOf": [
+                  { "required": ["component_bundle"] },
+                  { "required": ["acq_registry"] },
+                  { "required": ["acq_x2601"] },
+                  { "required": ["acq_mapping"] },
+                  { "required": ["acq_feature_table"] },
+                  { "required": ["reuse_scores"] },
+                  { "required": ["present_sparse"] },
+                  { "required": ["absence_sparse"] },
+                  { "required": ["frozen_gp_dir"] },
+                  { "required": ["frozen_gp_state_sha256"] },
+                  { "required": ["frozen_gp_metadata_sha256"] }
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "state_file",
+                "observed_exact",
+                "component_bundle",
+                "bundle_manifest_sha256",
+                "acq_registry",
+                "acq_x2601",
+                "acq_mapping",
+                "acq_feature_table"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "acquisition_strategy"
+              ],
+              "properties": {
+                "acquisition_strategy": {
+                  "const": "b4_exact"
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "reuse_scores"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "frozen_gp_dir"
+              ]
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "reuse_scores"
+                ]
+              }
+            }
           }
-        }
-      },
-      "then": {
-        "not": {
-          "required": [
-            "reuse_scores"
-          ]
-        }
-      }
-    },
-    {
-      "if": {
-        "required": [
-          "frozen_gp_dir"
         ]
-      },
-      "then": {
-        "not": {
-          "required": [
-            "reuse_scores"
-          ]
-        }
       }
     }
   ],

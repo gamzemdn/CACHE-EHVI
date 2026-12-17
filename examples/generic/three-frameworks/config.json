@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "description": "Three-framework synthetic example with a 4+4+2 heterogeneous parameter layout mirroring three-way consensus optimization.",
+  "events": "truth.tsv",
+  "output": "../../../runs/generic/three-frameworks",
+  "aggregation": {
+    "samples": {
+      "SampleA": 0.72,
+      "SampleB": 0.28
+    },
+    "coverage": {
+      "20x": 0.35,
+      "45x": 0.65
+    },
+    "classes": {
+      "PRESENT": 0.6,
+      "ABSENCE": 0.4
+    }
+  },
+  "acquisition": {
+    "strategy": "b4_exact",
+    "reference": [
+      1.12,
+      1.07
+    ],
+    "seed": 19,
+    "budget_seconds": 500,
+    "low_gain_threshold": 0,
+    "low_gain_patience": 3,
+    "max_steps": 2
+  },
+  "frameworks": [
+    {
+      "name": "Truvari",
+      "description": "Four-parameter Truvari configuration space evaluated on synthetic verdict fixtures.",
+      "synthetic_demonstration": false,
+      "parameters": [
+        {
+          "name": "refdist",
+          "type": "integer",
+          "values": [
+            100,
+            250,
+            500,
+            850
+          ]
+        },
+        {
+          "name": "pctsize",
+          "type": "numeric",
+          "values": [
+            0.55,
+            0.68,
+            0.82,
+            0.95
+          ]
+        },
+        {
+          "name": "pctseq",
+          "type": "numeric",
+          "values": [
+            0.55,
+            0.68,
+            0.82,
+            0.95
+          ]
+        },
+        {
+          "name": "pctovl",
+          "type": "numeric",
+          "values": [
+            0.55,
+            0.68,
+            0.82,
+            0.95
+          ]
+        }
+      ],
+      "cost_prior_seconds": 1.5,
+      "initial_components": [
+        "Truvari.c01",
+        "Truvari.c02"
+      ],
+      "adapter": {
+        "kind": "precomputed",
+        "verdicts": "Truvari.verdicts.tsv",
+        "work": "Truvari.work.tsv"
+      },
+      "components": [
+        {
+          "id": "Truvari.c01",
+          "parameters": {
+            "refdist": 100,
+            "pctsize": 0.68,
+            "pctseq": 0.82,
+            "pctovl": 0.95
+          }
+        },
+        {
+          "id": "Truvari.c02",
+          "parameters": {
+            "refdist": 250,
+            "pctsize": 0.82,
+            "pctseq": 0.95,
+            "pctovl": 0.55
+          }
+        },
+        {
+          "id": "Truvari.c03",
+          "parameters": {
+            "refdist": 500,
+            "pctsize": 0.95,
+            "pctseq": 0.55,
+            "pctovl": 0.68
+          }
+        },
+        {
+          "id": "Truvari.c04",
+          "parameters": {
+            "refdist": 850,
+            "pctsize": 0.55,
+            "pctseq": 0.68,
+            "pctovl": 0.82
+          }
+        }
+      ]
+    },
+    {
+      "name": "SyntheticBenchmark",
+      "description": "Synthetic 4-parameter benchmark framework adapter for bounded workflow validation (not a published benchmarking tool).",
+      "synthetic_demonstration": true,
+      "parameters": [
+        {
+          "name": "parameter_01",
+          "type": "integer",
+          "values": [
+            5,
+            10,
+            15,
+            25
+          ]
+        },
+        {
+          "name": "parameter_02",
+          "type": "categorical",
+          "values": [
+            "strict",
+            "balanced",
+            "relaxed"
+          ]
+        },
+        {
+          "name": "parameter_03",
+          "type": "numeric",
+          "values": [
+            0.1,
+            0.33,
+            0.88
+          ]
+        },
+        {
+          "name": "parameter_04",
+          "type": "integer",
+          "values": [
+            7,
+            12,
+            21
+          ]
+        }
+      ],
+      "cost_prior_seconds": 3.5,
+      "initial_components": [
+        "SyntheticBenchmark.c01"
+      ],
+      "adapter": {
+        "kind": "precomputed",
+        "verdicts": "SyntheticBenchmark.verdicts.tsv",
+        "work": "SyntheticBenchmark.work.tsv"
+      },
+      "components": [
+        {
+          "id": "SyntheticBenchmark.c01",
+          "parameters": {
+            "parameter_01": 5,
+            "parameter_02": "balanced",
+            "parameter_03": 0.88,
+            "parameter_04": 7
+          }
+        },
+        {
+          "id": "SyntheticBenchmark.c02",
+          "parameters": {
+            "parameter_01": 10,
+            "parameter_02": "relaxed",
+            "parameter_03": 0.1,
+            "parameter_04": 12
+          }
+        },
+        {
+          "id": "SyntheticBenchmark.c03",
+          "parameters": {
+            "parameter_01": 15,
+            "parameter_02": "strict",
+            "parameter_03": 0.33,
+            "parameter_04": 21
+          }
+        },
+        {
+          "id": "SyntheticBenchmark.c04",
+          "parameters": {
+            "parameter_01": 25,
+            "parameter_02": "balanced",
+            "parameter_03": 0.88,
+            "parameter_04": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "SyntheticMatcher",
+      "description": "Synthetic 2-parameter matcher framework adapter for bounded workflow validation (not a published benchmarking tool).",
+      "synthetic_demonstration": true,
+      "parameters": [
+        {
+          "name": "parameter_01",
+          "type": "integer",
+          "values": [
+            5,
+            10,
+            15,
+            25
+          ]
+        },
+        {
+          "name": "parameter_02",
+          "type": "categorical",
+          "values": [
+            "strict",
+            "balanced",
+            "relaxed"
+          ]
+        }
+      ],
+      "cost_prior_seconds": 5.5,
+      "initial_components": [
+        "SyntheticMatcher.c01"
+      ],
+      "adapter": {
+        "kind": "precomputed",
+        "verdicts": "SyntheticMatcher.verdicts.tsv",
+        "work": "SyntheticMatcher.work.tsv"
+      },
+      "components": [
+        {
+          "id": "SyntheticMatcher.c01",
+          "parameters": {
+            "parameter_01": 5,
+            "parameter_02": "balanced"
+          }
+        },
+        {
+          "id": "SyntheticMatcher.c02",
+          "parameters": {
+            "parameter_01": 10,
+            "parameter_02": "relaxed"
+          }
+        },
+        {
+          "id": "SyntheticMatcher.c03",
+          "parameters": {
+            "parameter_01": 15,
+            "parameter_02": "strict"
+          }
+        },
+        {
+          "id": "SyntheticMatcher.c04",
+          "parameters": {
+            "parameter_01": 25,
+            "parameter_02": "balanced"
+          }
+        }
+      ]
+    }
+  ]
+}
